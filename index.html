@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOMB JUMPER ARCADE — 5 Original Explosive Platformers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="app-shell">
+    <!-- ARCADE HUB VIEW -->
+    <section id="hub-view" class="hub-view">
+      <header class="hub-header">
+        <div class="brand-block">
+          <div class="brand-eyebrow">PYRO-INDUSTRIAL NEO-ARCADE // 5 PLAYABLE ORIGINALS</div>
+          <h1 class="brand-title">BOMB JUMPER <span class="accent-spark">ARCADE</span></h1>
+          <p class="brand-sub">Five distinct takes on explosive locomotion — from choreographed gunpowder chains and dual-polarity slingshots to beat-synced blasts, vertical rock carving, and fragile teacup physics.</p>
+        </div>
+        <div class="hub-actions">
+          <div id="hub-stats" class="stats-pill-group"></div>
+          <button id="hub-sound-btn" class="btn btn-ghost" type="button" title="Toggle Sound">
+            <span class="sound-icon">🔊</span> <span class="sound-label">Sound On</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="hub-grid" class="hub-grid" aria-label="Games Collection"></main>
+
+      <footer class="hub-footer">
+        <span>Tip: All progress & high scores save automatically in your browser.</span>
+        <span>Controls: Keyboard + Mouse · Fixed 60Hz Physics · Zero Dependencies</span>
+      </footer>
+    </section>
+
+    <!-- GAME STAGE VIEW -->
+    <section id="stage-view" class="stage-view hidden" aria-hidden="true">
+      <header class="stage-topbar">
+        <div class="topbar-left">
+          <button id="back-hub-btn" class="btn btn-ghost btn-sm" type="button">← Hub</button>
+          <div class="stage-title-wrap">
+            <span id="stage-badge" class="game-chip">GAME</span>
+            <h2 id="stage-title" class="stage-title">Title</h2>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div id="level-pills" class="level-pills"></div>
+          <div id="hud-pills" class="hud-pills"></div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="controls-btn" class="btn btn-ghost btn-sm" type="button" title="Controls Guide (?)">Controls ?</button>
+          <button id="restart-btn" class="btn btn-amber btn-sm" type="button" title="Restart [R]">Restart [R]</button>
+          <button id="stage-sound-btn" class="btn btn-ghost btn-sm" type="button" title="Toggle Sound [M]">🔊</button>
+        </div>
+      </header>
+
+      <div class="canvas-stage-wrap">
+        <div id="canvas-frame" class="canvas-frame">
+          <canvas id="game-canvas" width="960" height="540"></canvas>
+
+          <!-- CONTROLS MODAL -->
+          <div id="controls-modal" class="stage-modal hidden" role="dialog" aria-modal="true" aria-labelledby="controls-modal-title">
+            <div class="modal-card">
+              <div class="modal-header">
+                <h3 id="controls-modal-title">Controls & Mechanics</h3>
+                <button id="close-controls-btn" class="btn btn-ghost btn-xs" type="button">✕</button>
+              </div>
+              <p id="controls-modal-desc" class="modal-desc"></p>
+              <div id="controls-modal-list" class="controls-modal-list"></div>
+              <div class="modal-actions">
+                <button id="resume-play-btn" class="btn btn-primary" type="button">Back to Game</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VICTORY / LEVEL COMPLETE MODAL -->
+          <div id="victory-modal" class="stage-modal hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+            <div class="modal-card modal-victory">
+              <div id="victory-stars" class="victory-stars">★★★</div>
+              <h3 id="victory-title">Stage Cleared!</h3>
+              <p id="victory-subtitle" class="modal-desc"></p>
+              <div id="victory-stats" class="modal-stats"></div>
+              <div class="modal-actions">
+                <button id="victory-hub-btn" class="btn btn-ghost" type="button">Arcade Hub</button>
+                <button id="victory-replay-btn" class="btn btn-ghost" type="button">Replay [R]</button>
+                <button id="victory-next-btn" class="btn btn-primary" type="button">Next Level →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GAME OVER MODAL -->
+          <div id="gameover-modal" class="stage-modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+            <div class="modal-card modal-gameover">
+              <div class="gameover-icon">💥</div>
+              <h3 id="gameover-title">Run Ended</h3>
+              <p id="gameover-subtitle" class="modal-desc"></p>
+              <div id="gameover-stats" class="modal-stats"></div>
+              <div class="modal-actions">
+                <button id="gameover-hub-btn" class="btn btn-ghost" type="button">Arcade Hub</button>
+                <button id="gameover-retry-btn" class="btn btn-primary" type="button">Try Again [R]</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASSWORD MODAL -->
+          <div id="password-modal" class="stage-modal hidden" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+            <div class="modal-card modal-password">
+              <div class="modal-header">
+                <h3 id="password-modal-title">Unlock Sample Answer</h3>
+                <button id="password-close-btn" class="btn btn-ghost btn-xs" type="button">✕</button>
+              </div>
+              <p id="password-modal-desc" class="modal-desc"></p>
+              <form id="password-form" class="password-form">
+                <input id="password-input" class="password-input" type="password" autocomplete="off" placeholder="Enter password..." />
+                <div id="password-error" class="password-error hidden">Incorrect password.</div>
+                <div class="modal-actions">
+                  <button id="password-cancel-btn" class="btn btn-ghost" type="button">Cancel</button>
+                  <button id="password-submit-btn" class="btn btn-primary" type="submit">Unlock</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer id="stage-controls-bar" class="stage-controls-bar"></footer>
+    </section>
+  </div>
+
+  <!-- Shared Engine -->
+  <script src="js/engine/storage.js"></script>
+  <script src="js/engine/audio.js"></script>
+  <script src="js/engine/fx.js"></script>
+  <script src="js/engine/physics.js"></script>
+
+  <!-- Five Original Bomb Jumper Games -->
+  <script src="js/games/fuseline.js"></script>
+  <script src="js/games/implodeExplode.js"></script>
+  <script src="js/games/beatblast.js"></script>
+  <script src="js/games/upblast.js"></script>
+  <script src="js/games/handleWithBoom.js"></script>
+
+  <!-- Hub & Stage Controller -->
+  <script src="js/app.js"></script>
+</body>
+</html>
